@@ -1,0 +1,92 @@
+{
+  "name": "wc2-map-editor",
+  "version": "0.0.1-beta.35",
+  "description": "世界征服者2地图编辑器（WC2 MAP EDITOR）",
+  "author": "WC2 Map Editor contributors",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "apps/desktop/main.cjs",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev --workspace @wc2/editor",
+    "dev:desktop": "concurrently -k \"npm run dev:web\" \"wait-on tcp:4173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:4173 electron apps/desktop\"",
+    "build": "npm run build:web",
+    "build:web": "npm run build --workspace @wc2/editor",
+    "preview:web": "npm run preview --workspace @wc2/editor",
+    "build:map-bridge": "node scripts/build-map-bridge.cjs",
+    "build:desktop": "npm run build:map-bridge && npm run build:web && electron-builder --win nsis",
+    "typecheck": "npm run typecheck --workspace @wc2/editor",
+    "start": "electron apps/desktop"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.25.0",
+    "fast-png": "^8.0.0",
+    "jszip": "^3.10.1",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@rollup/rollup-win32-x64-msvc": "^4.62.2",
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1",
+    "magic-string": "^0.30.21",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.3",
+    "vue-tsc": "^2.2.0",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.wc2.mapeditor",
+    "productName": "世界征服者2地图编辑器",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "asar": true,
+    "asarUnpack": [
+      "apps/desktop/bin/**/*"
+    ],
+    "compression": "maximum",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/web/**/*",
+      "apps/desktop/**/*",
+      "packages/archive-limits.json",
+      "packages/native-adjacency.mjs",
+      "!apps/desktop/logs{,/**/*}",
+      "!**/*.log",
+      "package.json"
+    ],
+    "win": {
+      "icon": "apps/desktop/build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "apps/desktop/build/icon.ico",
+      "uninstallerIcon": "apps/desktop/build/icon.ico",
+      "installerHeaderIcon": "apps/desktop/build/icon.ico",
+      "include": "apps/desktop/build/installer.nsh",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "世2：地图编辑器",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

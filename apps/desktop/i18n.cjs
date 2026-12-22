@@ -1,0 +1,73 @@
+const messages = Object.freeze({
+  "error.outputClosed": Object.freeze(["文件写入事务已结束，请重新选择保存路径", "The output transaction has ended. Choose the save location again"]),
+  "error.outputNoProgress": Object.freeze(["文件写入未能继续，原目标未改动", "File writing made no progress; the original destination was not changed"]),
+  "error.outputCleanup": Object.freeze(["无法清理未完成的输出文件：{path}", "Unable to clean the incomplete output file: {path}"]),
+  "error.outputFailedCleanup": Object.freeze(["输出失败，且临时文件清理未成功；请查看详细错误", "Output failed and the temporary file could not be cleaned; see the detailed errors"]),
+  "error.editableSourceToken": Object.freeze(["无法创建唯一的地图资源凭证", "Unable to allocate a unique editable source token"]),
+  "error.editableSourceMore": Object.freeze(["，另 {count} 项", ", and {count} more"]),
+  "error.editableSourceMapId": Object.freeze(["{path}（地图 ID 必须在 1 到 {maximum} 之间）", "{path} (map ID must be between 1 and {maximum})"]),
+  "error.editableSourceAlias": Object.freeze(["adjoin{mapId}.bin（不支持的别名，需使用 adjion{mapId}.bin）", "adjoin{mapId}.bin (unsupported alias; use adjion{mapId}.bin)"]),
+  "app.officialName": Object.freeze(["世界征服者2地图编辑器", "世界征服者2地图编辑器"]),
+  "error.invalidFileContent": Object.freeze(["无效的文件内容", "Invalid file content"]),
+  "error.saveLimit": Object.freeze(["保存内容超过当前归档格式支持的约 2 GiB 上限", "Saved content exceeds the approximately 2 GiB archive limit"]),
+  "error.saveTargetExpired": Object.freeze(["保存目标已失效，请重新选择保存路径", "The save target has expired. Choose the save location again"]),
+  "error.savedFileUnavailable": Object.freeze(["导出文件位置已失效或文件已被移动", "The exported file location has expired or the file was moved"]),
+  "error.handoffFileUnavailable": Object.freeze(["无法读取已导出的地图资源包", "Unable to read the exported map resource package"]),
+  "error.handoffFileUnsafe": Object.freeze(["地图资源包必须是未被链接替换的普通 ZIP 文件", "The map resource package must be a regular ZIP file that has not been replaced by a link"]),
+  "error.handoffFileChanged": Object.freeze(["地图资源包在校验期间发生变化，请重新导出", "The map resource package changed during verification. Export it again"]),
+  "error.handoffPayloadLarge": Object.freeze(["地图资源包路径过长，无法创建编辑器交付请求", "The map resource package path is too long to create an editor handoff request"]),
+  "error.handoffLaunch": Object.freeze(["无法启动综合编辑器；资源包已保留，可手动导入", "Unable to launch Conquering Editor. The package was kept and can be imported manually"]),
+  "error.saveTokenAllocation": Object.freeze(["无法创建安全保存凭证，请重新选择保存路径", "Unable to create a secure save token. Choose the save location again"]),
+  "error.editableSourceExpired": Object.freeze(["地图资源来源已失效，请重新打开", "The editable map source has expired. Open it again"]),
+  "error.editableSourceWriteExpired": Object.freeze(["地图资源写入会话已失效，请重试", "The map write session has expired. Try again"]),
+  "error.editableSourceRead": Object.freeze(["无法读取地图资源来源", "Unable to read the map resource source"]),
+  "error.editableSourceUnsafe": Object.freeze(["地图资源来源必须是未被链接替换的普通文件或目录", "The map resource source must be a regular file or directory that has not been replaced by a link"]),
+  "error.editableSourceLarge": Object.freeze(["地图资源来源或写入内容超过安全上限", "The map resource source or write payload exceeds the safety limit"]),
+  "error.editableSourceNoMaps": Object.freeze(["游戏工程中没有找到完整的 area/areamark 地图资源", "No complete area/areamark map resources were found in the game project"]),
+  "error.editableSourceIncomplete": Object.freeze(["游戏工程地图核心文件不完整或不受支持", "The game-project map core is incomplete or unsupported"]),
+  "error.editableSourceManifestMissing": Object.freeze(["所选 ZIP 缺少 manifest.json，请选择编辑器导出的原生地图包", "The selected ZIP has no manifest.json. Choose a native map package exported by the editor"]),
+  "error.editableSourceVersion": Object.freeze(["可写来源只支持 native-v3/v4 地图资源包", "Writable sources only support native-v3/v4 map resource packages"]),
+  "error.editableSourceArchiveDamaged": Object.freeze(["地图资源包结构或 CRC 已损坏", "The map resource package structure or CRC is damaged"]),
+  "error.editableSourceProjectLayout": Object.freeze(["所选目录不是包含 app/src/main/assets 的游戏工程", "The selected directory is not a game project containing app/src/main/assets"]),
+  "error.editableSourceChanged": Object.freeze(["原地图资源已被其它程序修改，请重新打开后再写入", "The original map resources were changed by another program. Open them again before writing"]),
+  "error.editableSourceWrite": Object.freeze(["无法安全写回地图资源", "Unable to write the map resources safely"]),
+  "error.editableSourceRollback": Object.freeze(["地图资源替换失败且自动恢复原位置未成功；原内容仍保留在备份位置", "Map resource replacement failed and the original location could not be restored automatically; the original content remains at the backup location"]),
+  "error.editableSourceArchive": Object.freeze(["待写入内容不是完整有效的 native-v4 地图包", "The write payload is not a complete valid native-v4 map package"]),
+  "error.editableSourceGrid": Object.freeze(["当前 Remake 游戏工程只接受 8 像素网格地图", "The current Remake game project only accepts maps with an 8-pixel grid"]),
+  "error.editableSourceFileCount": Object.freeze(["地图资源文件数量超过安全上限", "The map resource file count exceeds the safety limit"]),
+  "error.editableSourceVerification": Object.freeze(["游戏工程地图资源暂存结果复检失败，原目录未改动", "Verification of the staged game-project map resources failed; the original directory was not changed"]),
+  "error.openProjectArchiveDamaged": Object.freeze(["所选工程或资源压缩包结构已损坏", "The selected project or resource archive is damaged"]),
+  "error.openProjectAmbiguous": Object.freeze(["所选压缩包同时声明编辑工程和地图资源包，无法安全识别", "The selected archive declares both an editing project and a map package, so it cannot be identified safely"]),
+  "error.openProjectFileType": Object.freeze(["请选择 .wc2map、原生地图包 ZIP 或游戏工程文件", "Choose a .wc2map file, a native map package ZIP, or a game project file"]),
+  "error.exportDirectoryPersist": Object.freeze(["无法保存默认导出目录", "Unable to save the default export directory"]),
+  "error.logDirectoryOpen": Object.freeze(["无法打开日志目录", "Unable to open the log directory"]),
+  "error.logDirectoryChange": Object.freeze(["无法切换日志目录，请确认该目录可写", "Unable to change the log directory. Make sure it is writable"]),
+  "error.logSettingsInvalid": Object.freeze(["日志保留策略超出允许范围", "The log retention policy is outside the allowed range"]),
+  "error.logSettingsPersist": Object.freeze(["无法保存日志设置", "Unable to save the log settings"]),
+  "error.logRangeInvalid": Object.freeze(["请选择有效的日志开始和结束时间", "Choose a valid log start and end time"]),
+  "error.logRangeOrder": Object.freeze(["日志开始时间不能晚于结束时间", "The log start time cannot be later than the end time"]),
+  "error.logExportManagedFile": Object.freeze(["导出文件不能覆盖应用正在管理的日志文件", "An export cannot overwrite a log file managed by the application"]),
+  "desktop.rendererCrashed": Object.freeze(["界面进程已异常退出", "The application renderer has stopped"]),
+  "desktop.rendererRecoveryDetail": Object.freeze(["当前操作未完成，未保存的修改可能丢失。可重新打开界面，并从最近项目或自动保存中尝试恢复。已保存的工程不会被删除。", "The current operation did not finish and unsaved changes may be lost. Reload the window and try recovering from recent projects or autosave. Saved projects will not be deleted."]),
+  "desktop.reloadWindow": Object.freeze(["重新打开界面", "Reload window"]),
+  "desktop.closeWindow": Object.freeze(["关闭窗口", "Close window"]),
+  "desktop.file": Object.freeze(["文件", "File"]),
+  "desktop.saveFile": Object.freeze(["保存文件", "Save file"]),
+  "desktop.openProject": Object.freeze(["打开工程或地图资源", "Open a project or map resources"]),
+  "desktop.openProjectDirectory": Object.freeze(["选择游戏工程目录", "Choose a game project directory"]),
+  "desktop.openableProject": Object.freeze(["WC2 工程与地图资源", "WC2 projects and map resources"]),
+  "desktop.chooseExportDirectory": Object.freeze(["设置默认导出目录", "Set default export directory"]),
+  "desktop.chooseLogDirectory": Object.freeze(["选择应用日志目录", "Choose application log directory"]),
+  "desktop.exportLogs": Object.freeze(["导出应用日志", "Export application logs"]),
+  "desktop.logFile": Object.freeze(["日志文件", "Log file"])
+});
+
+function desktopText(locale, key, params = {}) {
+  const pair = messages[key];
+  if (!pair) return key;
+  return pair[locale === "en-US" ? 1 : 0].replace(/\{([a-zA-Z0-9_]+)\}/g, (placeholder, name) => (
+    params[name] === undefined ? placeholder : String(params[name])
+  ));
+}
+
+module.exports = { desktopText };

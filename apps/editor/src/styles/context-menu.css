@@ -1,0 +1,158 @@
+.map-context-menu,
+.context-submenu {
+  position: absolute;
+  z-index: 120;
+  width: 236px;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-overlay);
+  box-shadow: 0 14px 36px var(--shadow-panel);
+}
+
+.map-context-menu {
+  position: fixed;
+  z-index: 240;
+  user-select: none;
+}
+
+.context-menu-entry {
+  position: relative;
+}
+
+.context-menu-entry > button,
+.context-submenu > button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) max-content;
+  align-items: center;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-soft);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.context-menu-entry > button:hover,
+.context-menu-entry > button:focus-visible,
+.context-submenu > button:hover,
+.context-submenu > button:focus-visible {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.context-menu-entry > button.danger,
+.context-submenu > button.danger {
+  color: var(--danger-text);
+}
+
+.context-menu-entry > button.danger:hover,
+.context-menu-entry > button.danger:focus-visible,
+.context-submenu > button.danger:hover,
+.context-submenu > button.danger:focus-visible {
+  background: var(--danger-soft);
+}
+
+.submenu-arrow {
+  color: var(--text-muted);
+  font-size: 18px;
+  text-align: right;
+}
+
+.context-shortcut {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  color: var(--text-muted);
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.context-submenu {
+  top: -5px;
+  left: calc(100% - 3px);
+  max-height: min(440px, calc(100vh - 12px));
+  overflow-y: auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+}
+
+.context-submenu.left {
+  right: calc(100% - 3px);
+  left: auto;
+  transform: translateX(4px);
+}
+
+.context-menu-entry:hover > .context-submenu,
+.context-menu-entry:focus-within > .context-submenu,
+.context-menu-entry.submenu-open > .context-submenu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.context-menu-entry:hover > .context-submenu.left,
+.context-menu-entry:focus-within > .context-submenu.left,
+.context-menu-entry.submenu-open > .context-submenu.left {
+  transform: translateX(0);
+}
+
+.context-divider {
+  height: 1px;
+  margin: 4px 5px;
+  background: var(--line);
+}
+
+.context-size-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+  gap: 3px;
+  padding: 3px;
+}
+
+.context-size-row button {
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text-soft);
+  background: var(--bg-raised);
+  cursor: pointer;
+  min-width: 0;
+  padding: 0 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.context-size-row button:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+@media (max-width: 430px) {
+  .map-context-menu,
+  .context-submenu {
+    width: min(236px, calc(100vw - 12px));
+  }
+
+  .context-submenu,
+  .context-submenu.left {
+    top: 34px;
+    right: auto;
+    left: 0;
+    transform: translateY(-4px);
+  }
+
+  .context-menu-entry:hover > .context-submenu,
+  .context-menu-entry:focus-within > .context-submenu,
+  .context-menu-entry.submenu-open > .context-submenu {
+    transform: translateY(0);
+  }
+}

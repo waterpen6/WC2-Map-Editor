@@ -1,0 +1,10 @@
+{
+  "name": "@wc2/domain",
+  "version": "0.0.1-beta.35",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@wc2/i18n": "0.0.1-beta.35"
+  }
+}

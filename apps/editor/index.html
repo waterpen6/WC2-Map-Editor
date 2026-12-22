@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1f2f2" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-IpDEw0MuUkKz5ZDVJvG9H1E9ARiV5DDyeOSx+FSll8E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: ws://127.0.0.1:* http://127.0.0.1:* ws://localhost:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+    <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+    <script>(()=>{const t=localStorage.getItem("wc2-map-editor.theme"),e=t==="dark"||t==="light"?t:"light",o=localStorage.getItem("wc2-map-editor.locale"),r=o==="zh-CN"||o==="en-US"?o:navigator.language.toLowerCase().startsWith("zh")?"zh-CN":"en-US",a=document.documentElement;a.dataset.theme=e,a.style.colorScheme=e,a.lang=r,document.querySelector("meta[name=theme-color]")?.setAttribute("content",e==="light"?"#f1f2f2":"#101411")})();</script>
+    <title>世界征服者2地图编辑器</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

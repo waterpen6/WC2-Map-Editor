@@ -1,0 +1,6 @@
+{
+  "name": "@wc2/desktop",
+  "version": "0.0.1-beta.35",
+  "private": true,
+  "main": "main.cjs"
+}

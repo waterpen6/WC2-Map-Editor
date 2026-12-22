@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="320" viewBox="0 0 1024 320" fill="none">
+  <defs>
+    <linearGradient id="chartreuseAccent" x1="32" y1="160" x2="962" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82C400"/>
+      <stop offset="0.42" stop-color="#A7E600"/>
+      <stop offset="0.72" stop-color="#B8ED19"/>
+      <stop offset="1" stop-color="#9CD600"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="url(#chartreuseAccent)" stroke-width="62" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 72V158C64 207 102 244 150 244C198 244 236 207 236 158V116"/>
+    <path d="M236 116V158C236 207 274 244 322 244C370 244 408 207 408 158V144C408 94 447 54 494 54C541 54 580 94 580 144V226"/>
+    <path d="M580 226V144C580 94 619 54 666 54C713 54 752 94 752 144V158C752 207 790 244 838 244H862"/>
+  </g>
+
+  <circle cx="930" cy="244" r="31" fill="url(#chartreuseAccent)"/>
+</svg>

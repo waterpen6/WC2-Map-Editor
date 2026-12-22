@@ -1,0 +1,7 @@
+{
+  "maxArchiveBytes": 2147483647,
+  "maxUncompressedBytes": 8589934592,
+  "maxEntries": 50000,
+  "maxImageBytes": 268435456,
+  "maxEntryBytes": 67108864
+}

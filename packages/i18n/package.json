@@ -1,0 +1,7 @@
+{
+  "name": "@wc2/i18n",
+  "version": "0.0.1-beta.35",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@wc2/compatibility",
+  "version": "0.0.1-beta.35",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@wc2/domain": "0.0.1-beta.35",
+    "@wc2/project": "0.0.1-beta.35",
+    "@wc2/render-primitives": "0.0.1-beta.35",
+    "@wc2/runtime-assets": "0.0.1-beta.35"
+  }
+}

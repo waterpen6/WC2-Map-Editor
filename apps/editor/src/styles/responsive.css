@@ -1,0 +1,574 @@
+@media (max-width: 1360px) {
+  .start-home-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 34px;
+  }
+
+  .start-home-brand {
+    margin-top: 48px;
+  }
+
+  .start-home-main {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --toolbar-height: 58px;
+  }
+
+  .start-guide-dialog {
+    --home-frame-gap: 32px;
+  }
+
+  .app-brand {
+    display: none;
+  }
+
+  .project-name-input {
+    width: min(420px, calc(100vw - 48px));
+  }
+
+  .workspace,
+  .workspace.left-closed,
+  .workspace.right-closed,
+  .workspace.left-closed.right-closed {
+    position: relative;
+    display: block;
+  }
+
+  .canvas-workspace {
+    position: absolute;
+    inset: 0;
+  }
+
+  .map-tool-rail {
+    --map-tool-rail-left: calc(min(86vw, 330px) + 8px);
+  }
+
+  .workspace.left-closed .map-tool-rail {
+    --map-tool-rail-left: 8px;
+  }
+
+  .sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 20;
+    width: min(86vw, 330px);
+    box-shadow: 10px 0 35px var(--shadow-panel);
+  }
+
+  .sidebar-left {
+    left: 0;
+  }
+
+  .sidebar-right {
+    right: 0;
+    box-shadow: -10px 0 35px var(--shadow-panel);
+  }
+
+  .sidebar-resize-handle {
+    display: none;
+  }
+
+  .toolbar {
+    gap: 5px;
+  }
+
+  .toolbar .command-button span,
+  .history-tools {
+    display: none;
+  }
+
+  .toolbar .command-button {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+
+  .toolbar .icon-button,
+  .toolbar .command-button {
+    height: 44px;
+  }
+
+  .toolbar .icon-button {
+    width: 44px;
+    flex-basis: 44px;
+  }
+
+  .global-navigation-tools {
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .toolbar .toolbar-preferences .preference-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .toolbar .toolbar-preferences .language-button {
+    width: 52px;
+  }
+
+  .tool-segment button {
+    width: 40px;
+    height: 38px;
+  }
+
+  .brush-control {
+    display: none;
+  }
+
+  .map-tool-rail .brush-control,
+  .map-tool-rail .paint-toolbar-controls .paint-size-control {
+    display: grid;
+  }
+
+  .brush-terrain-segment button {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+
+  .brush-terrain-segment button span {
+    display: none;
+  }
+
+  .map-size-status,
+  .area-count-status,
+  .selection-count-status {
+    display: none;
+  }
+
+  .autosave-status {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .start-home-view {
+    padding: 0;
+  }
+
+  .start-disclaimer-view {
+    padding: 72px 28px 32px;
+  }
+
+  .start-home-layout {
+    width: 100%;
+    min-height: 100%;
+    padding: 32px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 34px;
+  }
+
+  .start-home-brand {
+    display: flex;
+    align-items: center;
+    text-align: center;
+  }
+
+  .start-home-logo-lockup {
+    width: auto;
+    margin: 0 0 20px;
+    justify-content: center;
+  }
+
+  .start-home-logo {
+    width: min(280px, 68vw);
+  }
+
+  .start-home-brand h1 {
+    font-size: 30px;
+  }
+
+  .start-home-slogan {
+    margin-top: 24px;
+    font-size: 36px;
+    text-align: center;
+  }
+
+  .start-home-slogan::after {
+    width: 58px;
+    margin: 12px auto 0;
+  }
+
+  .start-guide-create-view {
+    padding: 26px 18px;
+  }
+
+  .start-guide-create-view .startup-image-import-dialog {
+    max-height: calc(100vh - 52px);
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar-utilities {
+    position: sticky;
+    right: 0;
+    margin-left: auto;
+    padding-left: 6px;
+    gap: 0;
+    background: var(--bg-panel);
+    box-shadow: -8px 0 14px var(--bg-panel);
+  }
+
+  .toolbar-utilities .toolbar-preferences {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --titlebar-height: 40px;
+  }
+
+  .start-guide-dialog {
+    --home-frame-gap: 24px;
+  }
+
+  .app-titlebar {
+    padding: 0 8px;
+  }
+
+  .toolbar {
+    padding: 7px 6px;
+  }
+
+  .map-tool-rail {
+    width: 44px;
+    max-width: 44px;
+    gap: 4px;
+    padding: 1px;
+  }
+
+  .workspace:not(.left-closed) .map-tool-rail {
+    left: min(calc(min(86vw, 330px) + 8px), calc(100% - 46px));
+  }
+
+  .workspace.left-closed .map-tool-rail {
+    left: 4px;
+  }
+
+  .map-tool-rail .brush-control,
+  .map-tool-rail .paint-toolbar-controls,
+  .map-tool-rail .paint-toolbar-controls .paint-size-control {
+    width: 40px;
+    min-width: 40px;
+  }
+
+  .map-tool-rail .brush-control,
+  .map-tool-rail .paint-toolbar-controls .paint-size-control {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+
+  .map-tool-rail .brush-control > span:first-child,
+  .map-tool-rail .paint-toolbar-controls .paint-size-control > span:first-child {
+    display: none;
+  }
+
+  .map-tool-rail .brush-control input,
+  .map-tool-rail .paint-toolbar-controls .paint-size-control input {
+    width: 20px;
+    min-width: 20px;
+    height: 76px;
+  }
+
+  .map-tool-rail .brush-control output,
+  .map-tool-rail .paint-toolbar-controls .paint-size-control output {
+    width: auto;
+    text-align: center;
+  }
+
+  .map-tool-rail .paint-toolbar-controls {
+    align-items: center;
+  }
+
+  .map-tool-rail .paint-toolbar-controls > .paint-color-control,
+  .map-tool-rail .paint-toolbar-controls > .toolbar-tooltip-anchor,
+  .map-tool-rail .paint-toolbar-controls > .paint-settings-anchor,
+  .map-tool-rail .paint-toolbar-controls > .paint-settings-anchor > .toolbar-tooltip-anchor {
+    width: 34px;
+  }
+
+  .map-tool-rail .paint-toolbar-controls > .paint-color-control {
+    padding: 0;
+  }
+
+  .map-tool-rail .paint-toolbar-controls > .toolbar-tooltip-anchor > .icon-button,
+  .map-tool-rail .paint-toolbar-controls .paint-settings-trigger {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+
+  .toolbar-separator,
+  .file-tools .toolbar-tooltip-anchor:first-child {
+    display: none;
+  }
+
+  .dialog-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .field-wide {
+    grid-column: auto;
+  }
+
+  .editor-dialog {
+    font-size: 16px;
+  }
+
+  .start-home-view {
+    padding: 0;
+  }
+
+  .start-disclaimer-view {
+    padding: 64px 12px 16px;
+  }
+
+  .start-disclaimer-panel {
+    max-height: calc(100vh - 80px);
+  }
+
+  .start-disclaimer-header {
+    gap: 10px;
+    padding: 18px 20px 16px;
+  }
+
+  .start-disclaimer-warning-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
+  .start-disclaimer-header h1 {
+    font-size: 19px;
+  }
+
+  .start-disclaimer-content {
+    padding: 18px 20px;
+  }
+
+  .disclaimer-legal-section + .disclaimer-legal-section {
+    margin-top: 20px;
+  }
+
+  .disclaimer-legal-heading h2 {
+    font-size: 16px;
+  }
+
+  .disclaimer-legal-section p,
+  .disclaimer-legal-section li {
+    font-size: 16px;
+  }
+
+  .start-disclaimer-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px 20px;
+  }
+
+  .start-disclaimer-consent strong {
+    font-size: 14px;
+  }
+
+  .start-disclaimer-actions .command-button {
+    width: 100%;
+  }
+
+  .start-home-utility {
+    top: var(--home-frame-gap);
+    right: var(--home-frame-gap);
+  }
+
+  .start-home-utility.disclaimer-utility {
+    top: max(14px, calc(env(titlebar-area-height, 0px) + 8px));
+    right: 16px;
+  }
+
+  .start-home-icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .start-home-language {
+    width: auto;
+    min-width: 56px;
+  }
+
+  .start-home-layout {
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .start-home-brand {
+    display: flex;
+    margin-top: 48px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .start-home-logo-lockup {
+    width: auto;
+    margin-bottom: 16px;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .start-home-logo {
+    width: 154px;
+  }
+
+  .start-home-product-code {
+    margin-top: 5px;
+    font-size: 10px;
+  }
+
+  .start-home-brand h1 {
+    font-size: 22px;
+  }
+
+  .start-home-slogan {
+    margin-top: 24px;
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .start-home-slogan::after {
+    margin: 12px auto 0;
+  }
+
+  .start-home-intro {
+    margin-bottom: 18px;
+  }
+
+  .start-home-intro h2 {
+    font-size: 21px;
+  }
+
+  .start-home-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .start-home-action {
+    min-height: 98px;
+    grid-template-columns: 42px minmax(0, 1fr) 18px;
+    padding: 14px;
+  }
+
+  .start-home-action-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .start-home-recent {
+    margin-top: 24px;
+  }
+
+  .start-home-recovery {
+    grid-template-columns: 38px minmax(0, 1fr) 18px;
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .recent-projects-open {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .recent-projects-map-count {
+    grid-column: 2;
+  }
+
+  .recent-projects-delete-confirmation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recent-projects-delete-actions {
+    justify-content: stretch;
+  }
+
+  .recent-projects-delete-actions .command-button {
+    flex: 1 1 0;
+  }
+
+  .start-home-recovery-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .start-home-autosave-badge {
+    display: none;
+  }
+
+  .start-guide-create-view {
+    padding: 12px;
+  }
+
+  .start-guide-create-view .startup-image-import-dialog {
+    max-height: calc(100vh - 24px);
+    padding: 16px;
+  }
+
+  .dialog-header .dialog-brand-title,
+  .start-guide-create-view .dialog-header .dialog-brand-title {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .dialog-brand-tagline {
+    margin-top: 4px;
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .start-guide-mode-selector,
+  .start-guide-mode-selector.add-mode {
+    grid-template-columns: 1fr;
+  }
+
+  .map-size-options {
+    grid-template-columns: 1fr;
+  }
+
+  .map-size-content {
+    min-height: 64px;
+  }
+
+  .start-guide-mode {
+    min-height: 72px;
+    padding: 12px;
+  }
+
+  .start-guide-mode + .start-guide-mode {
+    border-top: 1px solid var(--line-strong);
+    border-left: 0;
+  }
+
+  .autosave-status {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-titlebar {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
